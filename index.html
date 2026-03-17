@@ -6,7 +6,7 @@
     <title>Heat Index Checker</title>
     <style>
         body { 
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             background-color: #fff9e6;
             margin: 0;
             display: flex;
@@ -66,13 +66,13 @@
 <body>
 
 <div class="container">
-    <h2>Heat Checker! ☀️</h2>
+    <h2>☀️ Heat Checker ☀️</h2>
     
     <label for="temp">Temperature (°C)</label>
-    <input type="number" id="temp" placeholder="Enter ℃">
+    <input type="number" id="temp" placeholder="Instruction: Enter a temp in ℃">
 
     <label for="humid">Humidity (%)</label>
-    <input type="number" id="humid" placeholder="Enter %">
+    <input type="number" id="humid" placeholder="Instruction: Enter humidity in %">
 
     <button onclick="checkHeatIndex()">Check Status</button>
 </div>
@@ -82,9 +82,8 @@
         var temp = parseFloat(document.getElementById('temp').value);
         var humid = parseFloat(document.getElementById('humid').value);
 
-
         if (isNaN(temp) || isNaN(humid)) {
-            alert("Please enter both values first! 😁");
+            alert("Please enter both values first!");
             return;
         }
 

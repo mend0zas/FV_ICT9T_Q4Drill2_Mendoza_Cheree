@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heat Index Checker</title>
+    <title>Q4 Drill2</title>
+
     <style>
         body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             background-color: #fff9e6;
+            color: #4a3b00;
             margin: 0;
             display: flex;
             justify-content: center;
@@ -26,13 +28,17 @@
             text-align: center;
         }
 
-        h2 { color: #856404; margin-top: 0; }
+        h2 { 
+            color: #b8860b; 
+            margin-top: 0;
+            font-weight: 700;
+        }
 
         label { 
             display: block; 
             text-align: left; 
-            font-weight: bold; 
-            color: #856404;
+            font-weight: 600; 
+            color: #7a5c00;
             margin-bottom: 5px;
         }
 
@@ -44,6 +50,8 @@
             border-radius: 8px;
             box-sizing: border-box; 
             outline: none;
+            color: #4a3b00;
+            font-weight: 500;
         }
 
         input:focus { border-color: #ffd700; }
@@ -51,9 +59,9 @@
         button { 
             width: 100%; 
             padding: 12px; 
-            background-color: #ffd700; /* Sunny Yellow */
-            color: #533f03; 
-            font-weight: bold;
+            background-color: #ffd700;
+            color: #3d2f00; 
+            font-weight: 700;
             border: none; 
             border-radius: 8px;
             cursor: pointer; 
@@ -61,18 +69,45 @@
 
         button:hover { background-color: #ffcc00; }
 
+        details {
+            text-align: left;
+            margin-bottom: 15px;
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            color: #5c4b00;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #3d2f00;
+        }
+
+        details p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="container">
     <h2>☀️ Heat Checker ☀️</h2>
-    
+
+    <details>
+        <summary>Instructions</summary>
+        <p>Enter the temperature in Celsius (°C).</p>
+        <p>Enter the humidity in percent (%).</p>
+        <p>Click "Check Status" to see the heat index and condition.</p>
+    </details>
+
     <label for="temp">Temperature (°C)</label>
-    <input type="number" id="temp" placeholder="Instruction: Enter a temp in ℃">
+    <input type="number" id="temp">
 
     <label for="humid">Humidity (%)</label>
-    <input type="number" id="humid" placeholder="Instruction: Enter humidity in %">
+    <input type="number" id="humid">
 
     <button onclick="checkHeatIndex()">Check Status</button>
 </div>

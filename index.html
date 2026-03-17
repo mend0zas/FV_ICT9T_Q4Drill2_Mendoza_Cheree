@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Index Checker</title>
+    <style>
+        body { 
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            background-color: #fff9e6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container { 
+            max-width: 350px; 
+            width: 90%;
+            background-color: #ffffff;
+            border: 2px solid #ffd700;
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 { color: #856404; margin-top: 0; }
+
+        label { 
+            display: block; 
+            text-align: left; 
+            font-weight: bold; 
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            box-sizing: border-box; 
+            outline: none;
+        }
+
+        input:focus { border-color: #ffd700; }
+
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #ffd700; /* Sunny Yellow */
+            color: #533f03; 
+            font-weight: bold;
+            border: none; 
+            border-radius: 8px;
+            cursor: pointer; 
+        }
+
+        button:hover { background-color: #ffcc00; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Heat Checker! ☀️</h2>
+    
+    <label for="temp">Temperature (°C)</label>
+    <input type="number" id="temp" placeholder="Enter ℃">
+
+    <label for="humid">Humidity (%)</label>
+    <input type="number" id="humid" placeholder="Enter %">
+
+    <button onclick="checkHeatIndex()">Check Status</button>
+</div>
+
+<script>
+    function checkHeatIndex() {
+        var temp = parseFloat(document.getElementById('temp').value);
+        var humid = parseFloat(document.getElementById('humid').value);
+
+
+        if (isNaN(temp) || isNaN(humid)) {
+            alert("Please enter both values first! 😁");
+            return;
+        }
+
+        var heatIndex = temp + (0.33 * humid) - 4;
+        var status = "";
+
+        switch (true) {
+            case (heatIndex <= 27):
+                status = "Comfortable / Cool";
+                break;
+            case (heatIndex >= 28 && heatIndex <= 32):
+                status = "Warm like my bed";
+                break;
+            case (heatIndex >= 33 && heatIndex <= 37):
+                status = "Hot";
+                break;
+            case (heatIndex >= 38 && heatIndex <= 41):
+                status = "Very Hot (like you) / Caution";
+                break;
+            case (heatIndex >= 42):
+                status = "Extreme Heat / Danger";
+                break;
+            default:
+                status = "Try Again :)";
+        }
+
+        alert("Heat Index: " + heatIndex.toFixed(2) + "°C\nStatus: " + status);
+    }
+</script>
+
+</body>
+</html>
